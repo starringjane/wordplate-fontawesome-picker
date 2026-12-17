@@ -1,7 +1,10 @@
-@import "tailwindcss";
-
-/* Equivalent of corePlugins: { preflight: false } */
-@layer base;
+/*
+ * Theme + utilities only. Do NOT import "tailwindcss": that also pulls in preflight, which resets
+ * margins/padding/img display for the whole wp-admin (this stylesheet loads on every admin page).
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
 /* Equivalent of purge/content — Vite plugin auto-detects, but you can be explicit */
 @source "../**/*.{php,js,vue}";
